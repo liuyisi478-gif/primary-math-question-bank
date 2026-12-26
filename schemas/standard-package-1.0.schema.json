@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.olympiad-bank/schemas/standard-package-1.0.schema.json",
+  "title": "奥数题库标准导入包 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "sources", "questions"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source_id", "name"],
+        "properties": {
+          "source_id": { "type": "string", "pattern": "^[A-Za-z0-9_-]+$" },
+          "name": { "type": "string", "minLength": 1 },
+          "school_name": { "type": "string" },
+          "year": { "type": "integer", "minimum": 1900, "maximum": 2100 },
+          "original_file": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "questions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["question_id", "source_id", "original_number"],
+        "properties": {
+          "question_id": { "type": "string", "pattern": "^[A-Za-z0-9_-]+$" },
+          "source_id": { "type": "string", "pattern": "^[A-Za-z0-9_-]+$" },
+          "source_name": { "type": "string", "minLength": 1 },
+          "school_name": { "type": "string" },
+          "original_number": { "type": "string", "minLength": 1 },
+          "question_type": { "type": "string" },
+          "stem": { "type": "string" },
+          "answer": { "type": "string" },
+          "analysis": { "type": "string" },
+          "answer_origin": { "type": "string", "enum": ["原卷", "AI生成", "无答案"] },
+          "knowledge_points": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["level_1", "level_2", "level_3"],
+              "properties": {
+                "level_1": { "type": "string", "minLength": 1 },
+                "level_2": { "type": "string", "minLength": 1 },
+                "level_3": { "type": "string", "minLength": 1 }
+              }
+            }
+          },
+          "difficulty": { "type": "string", "enum": ["", "基础", "进阶", "高阶"] },
+          "source_pages": {
+            "type": "array",
+            "items": { "type": "integer", "minimum": 1 }
+          },
+          "images": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          }
+        },
+        "anyOf": [
+          { "required": ["stem"] },
+          { "required": ["images"] }
+        ]
+      }
+    }
+  }
+}

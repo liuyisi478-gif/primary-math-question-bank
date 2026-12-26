@@ -1,0 +1,7 @@
+interface:
+  display_name: "扫描试卷转标准题库包（第一版）"
+  short_description: "旧版流程：为每道奥数题保留完整截图并生成标准ZIP题库包"
+  default_prompt: "使用 $scan-pdf-to-question-package-v1 将这些奥数 PDF 转换为标准题库 ZIP，为每道题保留完整截图，并补全缺少的答案解析。"
+
+policy:
+  allow_implicit_invocation: false
