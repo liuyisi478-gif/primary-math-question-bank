@@ -2,7 +2,7 @@
 
 Windows 本地小学奥数题库管理工具。Python 3.12 + SQLite + 本地网页界面。
 
-支持标准 JSON/ZIP 导入、原始插图、LaTeX 预览、题目编辑与审核、学校及三级考点筛选、手动组卷、Word/PDF 导出、完整备份和恢复。
+支持标准 JSON/ZIP 导入、原始插图、LaTeX 预览、题目编辑与审核、学校及三级考点筛选、手动组卷、Word/PDF 导出、完整备份和恢复。需要与scan-pdf-to-question-package这个skill搭配使用
 
 ## 开发启动
 
